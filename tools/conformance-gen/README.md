@@ -79,6 +79,10 @@ cargo run --locked --manifest-path tools/conformance-gen/Cargo.toml
 cargo test --locked -p cowprotocol-signing --test conformance -- --ignored
 ```
 
+The consumer test is marked `#[ignore]` because the fixture is git-ignored and
+generated on demand; run it with the second command above after generating the
+fixture.
+
 The `conformance` CI job runs the same commands. The fixture,
 `crates/cowprotocol-signing/tests/fixtures/conformance_vectors.v1.json`, is
 gitignored. If a vector does not match, the failure names the vector and the
