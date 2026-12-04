@@ -119,6 +119,7 @@ fn signed_orders_match_services() {
         "settlement"
     );
 
+    let mut checks = 0;
     for vector in &fixture.vectors {
         let Vector { id, order, .. } = vector;
         assert_eq!(
@@ -149,6 +150,8 @@ fn signed_orders_match_services() {
                 recovered.signer, fixture.signer,
                 "{id} {scheme:?}: recovered owner"
             );
+            checks += 1;
         }
     }
+    assert_eq!(checks, 38, "signing-scheme checks run");
 }
